@@ -1050,7 +1050,11 @@ The project successfully delivers a functional, well-tested, and documented know
 
 ---
 
-**Project Name:** SourceLens - AI-Based Knowledge Retrieval Platform with Query Resolution
+**Project Name:** SourceLens — AI-Based Knowledge Retrieval Platform with Query Resolution
+
+**Tagline:** Ask. Explore. Understand.
+
+**Repository:** https://github.com/Siddhu007006/SourceLens
 
 **Technology Stack:** Python, FastAPI, LangGraph, Next.js, React, TypeScript, FAISS, Google Gemini API
 

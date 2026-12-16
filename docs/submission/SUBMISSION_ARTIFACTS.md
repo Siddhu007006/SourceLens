@@ -1,5 +1,9 @@
 # SourceLens M4.4 Submission Artifacts
 
+- **Product:** SourceLens (*Ask. Explore. Understand.*)
+- **Official Academic Title:** AI-Based Knowledge Retrieval Platform with Query Resolution
+- **Repository:** https://github.com/Siddhu007006/SourceLens
+
 This document consolidates all deliverables for the M4.4 final milestone submission.
 
 ## Root-Level Documentation
@@ -82,7 +86,7 @@ This document consolidates all deliverables for the M4.4 final milestone submiss
 ### Configuration
 - `frontend/package.json` - Node.js dependencies
 - `frontend/tsconfig.json` - TypeScript configuration
-- `frontend/next.config.js` - Next.js configuration
+- `frontend/next.config.mjs` - Next.js configuration
 
 ### Test Suite
 - `frontend/tests/` - Playwright E2E tests (89 tests)
@@ -118,7 +122,7 @@ This document consolidates all deliverables for the M4.4 final milestone submiss
 ## Directory Structure
 
 ```
-infosys_project/
+SourceLens/
 ├── README.md                          # Main README
 ├── TECHNICAL_ARCHITECTURE.md          # Technical architecture
 ├── PROJECT_REPORT.md                   # Academic project report
@@ -148,7 +152,7 @@ infosys_project/
 │   ├── tests/                          # Playwright tests
 │   ├── package.json
 │   ├── tsconfig.json
-│   └── next.config.js
+│   └── next.config.mjs
 └── [Additional preserved files]
 ```
 
@@ -166,7 +170,13 @@ infosys_project/
 
 ## Installation Instructions
 
-### Backend Setup
+### Clone Repository
+```bash
+git clone https://github.com/Siddhu007006/SourceLens.git
+cd SourceLens
+```
+
+### Backend Setup (`sourcelens-backend`)
 ```bash
 cd backend
 python -m venv .venv
@@ -178,7 +188,7 @@ copy .env.example .env  # Windows
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Frontend Setup
+### Frontend Setup (`sourcelens-frontend`)
 ```bash
 cd frontend
 npm install

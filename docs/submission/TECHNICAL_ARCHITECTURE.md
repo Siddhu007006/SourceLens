@@ -1,5 +1,9 @@
 # SourceLens Technical Architecture Documentation
 
+- **Product:** SourceLens — *Ask. Explore. Understand.*
+- **Official Academic Title:** AI-Based Knowledge Retrieval Platform with Query Resolution
+- **Repository:** https://github.com/Siddhu007006/SourceLens
+
 ## System Overview
 
 ### Problem Addressed

@@ -1,4 +1,6 @@
-﻿# SourceLens - AI-Based Knowledge Retrieval Platform with Query Resolution
+# SourceLens - AI-Based Knowledge Retrieval Platform with Query Resolution
+
+> **Ask. Explore. Understand.**
 
 SourceLens is an AI-based knowledge retrieval platform that enables natural language question answering over organizational documents. The system uses semantic vector search combined with large language model generation to provide grounded, citation-backed answers with transparency into the retrieval and generation process.
 
@@ -19,8 +21,8 @@ SourceLens is an AI-based knowledge retrieval platform that enables natural lang
 
 SourceLens follows a client-server architecture:
 
-- **Frontend:** Next.js-based web application with React components
-- **Backend:** FastAPI-based REST API with LangGraph workflow orchestration
+- **Frontend (`sourcelens-frontend`):** Next.js-based web application with React components
+- **Backend (`sourcelens-backend` / `SourceLens API`):** FastAPI-based REST API with LangGraph workflow orchestration
 - **Storage:** JSON-based file storage for documents/chunks/conversations, SQLite for analytics, FAISS for vector indexes
 - **External Provider:** Google Gemini API for LLM operations
 
@@ -38,7 +40,7 @@ For detailed architecture documentation, see [docs/submission/TECHNICAL_ARCHITEC
 - python-docx 1.2.0 (DOCX parsing)
 - FastEmbed (local embeddings)
 
-### Frontend
+### Frontend (`sourcelens-frontend`)
 - Next.js 15.5.28
 - React 19.1.10
 - TypeScript 5.9.3
@@ -53,7 +55,14 @@ For detailed architecture documentation, see [docs/submission/TECHNICAL_ARCHITEC
 
 ## Environment Configuration
 
-### Backend
+### Clone the Repository
+
+```bash
+git clone https://github.com/Siddhu007006/SourceLens.git
+cd SourceLens
+```
+
+### Backend (`sourcelens-backend`)
 
 1. Create a virtual environment:
 ```bash
@@ -79,7 +88,7 @@ copy .env.example .env  # Windows
 GEMINI_API_KEY=your_api_key_here
 ```
 
-### Frontend
+### Frontend (`sourcelens-frontend`)
 
 1. Install dependencies:
 ```bash
@@ -102,9 +111,9 @@ cd backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-API documentation available at: http://127.0.0.1:8000/docs
+SourceLens API documentation available at: http://127.0.0.1:8000/docs
 
-### Frontend
+### Frontend (`sourcelens-frontend`)
 
 ```bash
 cd frontend
@@ -124,7 +133,7 @@ pytest tests/ -v
 
 **Current Status:** 640 passed, 1 skipped, 0 failed
 
-### Frontend Tests
+### Frontend (`sourcelens-frontend`) Tests
 
 ```bash
 cd frontend

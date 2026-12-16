@@ -1,15 +1,19 @@
-# Deployment Notes
+# SourceLens — Deployment Notes
+
+- **Product:** SourceLens (*Ask. Explore. Understand.*)
+- **Official Academic Title:** AI-Based Knowledge Retrieval Platform with Query Resolution
+- **Repository:** https://github.com/Siddhu007006/SourceLens
 
 ## Deployment Preparation Status
 
 ### Verified Components
 
-✅ **Backend Dependencies (requirements.txt)**
+✅ **Backend Dependencies (`backend/requirements.txt`, `sourcelens-backend`)**
 - All required dependencies are listed
 - Added missing dependencies: `fastembed==0.5.0` and `onnxruntime==1.19.2`
 - Using `faiss-cpu` for CPU compatibility (not faiss-gpu)
 
-✅ **Frontend Dependencies (package.json)**
+✅ **Frontend Dependencies (`frontend/package.json`, `sourcelens-frontend`)**
 - All required dependencies are listed
 - Playwright included for testing
 - TypeScript included for type checking
@@ -37,7 +41,13 @@
 
 ### Deployment Checklist
 
-1. **Backend Setup:**
+0. **Clone Repository:**
+   ```bash
+   git clone https://github.com/Siddhu007006/SourceLens.git
+   cd SourceLens
+   ```
+
+1. **Backend Setup (`sourcelens-backend` / SourceLens API):**
    ```bash
    cd backend
    python -m venv .venv
@@ -48,7 +58,7 @@
    python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
    ```
 
-2. **Frontend Setup:**
+2. **Frontend Setup (`sourcelens-frontend`):**
    ```bash
    cd frontend
    npm install
