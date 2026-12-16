@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ChangeEvent, FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Upload, MessageCircle, X, Mic, MicOff, Volume2, RefreshCw, ExternalLink, Loader2 } from "lucide-react";
@@ -441,10 +441,10 @@ export default function HomePage() {
       <header className="app-header">
         <div className="header-top">
           <div className="header-brand">
-            <div className="brand-mark-large">KR</div>
+            <div className="brand-mark-large">SL</div>
             <div className="brand-title">
-              <h1>Knowledge Retrieval Platform</h1>
-              <span className="brand-subtitle">Multi-Agent RAG System ï¿½ M1 & M2</span>
+              <h1>SourceLens</h1>
+              <span className="brand-subtitle">Ask. Explore. Understand.</span>
             </div>
           </div>
           <div className="status-indicator">
@@ -817,7 +817,7 @@ export default function HomePage() {
         </div>
       )}
       <footer className="footer">
-        <span>Milestone 1 ï¿½ RAG ingestion ï¿½ Multi-agent query resolution ï¿½ Retrieval evaluation</span>
+        <span>SourceLens — AI-Based Knowledge Retrieval Platform with Query Resolution</span>
         <span>Speech recognition and synthesis use browser Web Speech APIs.</span>
       </footer>
     </main>

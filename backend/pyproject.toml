@@ -1,7 +1,7 @@
 [project]
-name = "knowledge-retrieval-platform"
+name = "sourcelens-backend"
 version = "1.0.0"
-description = "Milestone 1 multi-agent RAG knowledge retrieval and query resolution platform."
+description = "SourceLens backend service for the AI-Based Knowledge Retrieval Platform with Query Resolution."
 requires-python = ">=3.12"
 
 [tool.pytest.ini_options]

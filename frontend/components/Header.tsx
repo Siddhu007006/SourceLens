@@ -4,10 +4,10 @@ export function Header({ backendConnected }: { backendConnected: boolean | null 
   return (
     <header className="app-header">
       <div className="brand">
-        <div className="brand-mark">KR</div>
+        <div className="brand-mark">SL</div>
         <div className="brand-text">
-          <div className="brand-title">Knowledge Retrieval</div>
-          <div className="brand-subtitle">Multi-Agent RAG System</div>
+          <div className="brand-title">SourceLens</div>
+          <div className="brand-subtitle">Ask. Explore. Understand.</div>
         </div>
       </div>
 

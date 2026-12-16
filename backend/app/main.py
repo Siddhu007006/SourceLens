@@ -54,8 +54,8 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="AI-Based Knowledge Retrieval Platform",
-        description="Multi-agent RAG knowledge retrieval platform with document ingestion, semantic search, citations, clarification, and conversation memory.",
+        title="SourceLens API",
+        description="SourceLens — AI-Based Knowledge Retrieval Platform with Query Resolution. Multi-agent RAG API with document ingestion, semantic search, grounded citations, clarification, and conversation memory.",
         version="1.0.0",
         lifespan=lifespan,
     )
