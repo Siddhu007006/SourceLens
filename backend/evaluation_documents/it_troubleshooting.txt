@@ -1,0 +1,29 @@
+# IT Technical Troubleshooting
+
+## Printer Issues
+
+Common printer issues include: paper jams, offline status, print queue stuck, and poor print quality. Basic troubleshooting: clear paper jams following manufacturer instructions, restart the printer, clear the print queue, and check toner/ink levels. If issues persist, submit a support ticket with the printer model and error message.
+
+## Email Issues
+
+Email issues include: unable to send, unable to receive, password errors, and sync problems. Basic troubleshooting: verify internet connection, check password expiration, check spam folder, and restart the email client. For mobile devices, remove and re-add the email account. Large attachments may fail if exceeding size limits.
+
+## Software Installation
+
+Standard software is available through the company software portal. Administrative privileges are required for most installations. Users should not install unauthorized software. Software requests for business needs should be submitted to IT Support with justification. Software that requires licensing may need budget approval.
+
+## Hardware Issues
+
+Hardware issues include: device not booting, slow performance, display problems, and peripheral failures. Basic troubleshooting: restart the device, check cable connections, update drivers, and run system diagnostics. Hardware repairs require IT Support ticket submission. Loaner devices may be available while repairs are in progress.
+
+## Mobile Device Support
+
+Company-issued mobile devices are supported by IT Support. Personal devices used for work may receive limited support for email and VPN configuration. Mobile device management (MDM) is required for company email on personal devices. Lost or stolen devices must be reported immediately for remote wipe.
+
+## Audio/Video Conferencing
+
+Supported conferencing tools include Microsoft Teams and Zoom. Basic troubleshooting: test microphone and speakers, check camera permissions, verify internet connection, and close other applications using bandwidth. Low bandwidth can cause audio/video quality issues. Use wired connection when possible for important meetings.
+
+## File Access Issues
+
+File access issues include: permission denied, file not found, and slow file transfer. Basic troubleshooting: verify you have the correct permissions, check network drive mappings, and verify file path. Recent files may be in quarantine if flagged by security scanning. Contact the file owner if you need access to restricted files.

@@ -14,6 +14,10 @@ class QueryRequest(BaseModel):
     document_ids: Optional[List[str]] = Field(
         default=None, description="Scope retrieval to multiple documents."
     )
+    include_transparency: bool = Field(
+        default=False,
+        description="M3.4: Include detailed chunk transparency information (retrieval scores, full text)"
+    )
 
     @field_validator("question")
     @classmethod

@@ -137,3 +137,8 @@ class InsufficientContextError(AppError):
 class QueryValidationError(AppError):
     code = "query_validation_error"
     message = "The query failed validation."
+
+
+class SufficiencyCheckError(AppError):
+    code = "sufficiency_check_failure"
+    message = "Evidence sufficiency check failed."

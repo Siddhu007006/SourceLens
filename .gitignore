@@ -16,9 +16,12 @@ env/
 *.egg-info/
 dist/
 build/
+.pytest_cache/
 
 # ── Backend runtime data (recreated on first upload) ─────────────────────────
 backend/data/
+backend/storage/
+backend/backend/
 
 # ── Node / pnpm ───────────────────────────────────────────────────────────────
 node_modules/
@@ -29,6 +32,12 @@ node_modules/
 out/
 *.tsbuildinfo
 next-env.d.ts
+.turbo/
+test-results/
+playwright-report/
+.dev-server.pid
+frontend/screenshots/
+frontend/frontend/
 
 # ── Vercel ────────────────────────────────────────────────────────────────────
 .vercel
@@ -36,9 +45,62 @@ next-env.d.ts
 # ── OS ────────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+*.log
 
 # Generated retrieval evaluation reports
 backend/evaluation/results/
 
 # Manual ingestion test artifact
 backend/m13_csv_test.csv
+
+# ── Cleanup patterns ───────────────────────────────────────────────────────────
+# Exclude most .txt files except documentation
+*.txt
+# But keep README.md, LICENSE, and doc files in docs/
+!README.md
+!LICENSE
+!docs/**/*.txt
+!docs/**/*.md
+!backend/requirements.txt
+!backend/evaluation/**/*.txt
+!backend/evaluation_documents/**/*.txt
+
+# Specific text file patterns to ignore
+debug_*.txt
+test_*.txt
+nul
+inventory_*.txt
+
+# Documentation and inventory files (archived)
+FILE_CLASSIFICATION.md
+create_backup.ps1
+verify_backup.ps1
+
+# Old backup directories
+backup_20261211_204211/
+
+# Private artifacts (move to private archive)
+Internship_artifacts/
+docs/project_management/
+
+# Local IDE metadata
+.kiro/
+.vscode/
+
+# Historical and obsolete repository artifacts
+obsolete_archive/
+backup_*/
+data/b2_*/
+
+# Standalone development scripts and debug outputs
+/debug_*.py
+/enhance_*.py
+/fix_*.py
+/integrate_*.py
+/m2_*.py
+/run_*.py
+/test_*.py
+/test-results*.json
+/test_*.txt
+/test-*.txt
+/*.log

@@ -1,0 +1,154 @@
+{
+  "conversation_id": "conv-001",
+  "clarification_required": false,
+  "confidence": "HIGH",
+  "answer": "The capital of France is **Paris**. Paris has been the capital since the 12th century [S1]. It is known for the Eiffel Tower [S2].",
+  "grounding_status": "supported",
+  "query_type": "factual",
+  "query_classification_confidence": 0.95,
+  "citations": [
+    {
+      "document_id": "doc-001",
+      "filename": "test-document.pdf",
+      "page_number": 1,
+      "section": "Geography",
+      "chunk_id": "chunk-001",
+      "excerpt": "Paris has been the capital of France since the 12th century."
+    },
+    {
+      "document_id": "doc-001",
+      "filename": "test-document.pdf",
+      "page_number": 2,
+      "section": "Landmarks",
+      "chunk_id": "chunk-002",
+      "excerpt": "Paris is known for the Eiffel Tower, built in 1889."
+    }
+  ],
+  "retrieval_metadata": {
+    "candidate_count": 50,
+    "reranked_count": 15,
+    "selected_count": 5,
+    "rewrite_applied": false,
+    "rewritten_query": null,
+    "rewrite_reason": null,
+    "retry_count": 0
+  },
+  "transparency": {
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk-001",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 1,
+        "section": "Geography",
+        "text": "Paris has been the capital of France since the 12th century and is located in the north-central part of the country. The city is situated on the Seine River.",
+        "retrieval_score": 0.8523,
+        "rerank_score": 0.8523,
+        "was_cited": true,
+        "citation_markers": ["S1"]
+      },
+      {
+        "chunk_id": "chunk-002",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 2,
+        "section": "Landmarks",
+        "text": "Paris is known for the Eiffel Tower, built in 1889, as one of the world's most recognizable structures. It attracts millions of visitors annually.",
+        "retrieval_score": 0.8102,
+        "rerank_score": 0.8102,
+        "was_cited": true,
+        "citation_markers": ["S2"]
+      },
+      {
+        "chunk_id": "chunk-003",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 3,
+        "section": "Culture",
+        "text": "French culture is rich in art, literature, and cuisine, with Paris serving as the cultural heart of the nation.",
+        "retrieval_score": 0.7245,
+        "rerank_score": 0.7245,
+        "was_cited": false,
+        "citation_markers": []
+      }
+    ],
+    "reranked_chunks": [
+      {
+        "chunk_id": "chunk-001",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 1,
+        "section": "Geography",
+        "text": "Paris has been the capital of France since the 12th century and is located in the north-central part of the country. The city is situated on the Seine River.",
+        "retrieval_score": 0.8523,
+        "rerank_score": 0.8523,
+        "was_cited": true,
+        "citation_markers": ["S1"]
+      },
+      {
+        "chunk_id": "chunk-002",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 2,
+        "section": "Landmarks",
+        "text": "Paris is known for the Eiffel Tower, built in 1889, as one of the world's most recognizable structures. It attracts millions of visitors annually.",
+        "retrieval_score": 0.8102,
+        "rerank_score": 0.8102,
+        "was_cited": true,
+        "citation_markers": ["S2"]
+      }
+    ],
+    "selected_chunks": [
+      {
+        "chunk_id": "chunk-001",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 1,
+        "section": "Geography",
+        "text": "Paris has been the capital of France since the 12th century and is located in the north-central part of the country. The city is situated on the Seine River.",
+        "retrieval_score": 0.8523,
+        "rerank_score": 0.8523,
+        "was_cited": true,
+        "citation_markers": ["S1"]
+      },
+      {
+        "chunk_id": "chunk-002",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 2,
+        "section": "Landmarks",
+        "text": "Paris is known for the Eiffel Tower, built in 1889, as one of the world's most recognizable structures. It attracts millions of visitors annually.",
+        "retrieval_score": 0.8102,
+        "rerank_score": 0.8102,
+        "was_cited": true,
+        "citation_markers": ["S2"]
+      }
+    ],
+    "cited_chunks": [
+      {
+        "chunk_id": "chunk-001",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 1,
+        "section": "Geography",
+        "text": "Paris has been the capital of France since the 12th century and is located in the north-central part of the country. The city is situated on the Seine River.",
+        "retrieval_score": 0.8523,
+        "rerank_score": 0.8523,
+        "was_cited": true,
+        "citation_markers": ["S1"]
+      },
+      {
+        "chunk_id": "chunk-002",
+        "document_id": "doc-001",
+        "document_name": "test-document.pdf",
+        "page_number": 2,
+        "section": "Landmarks",
+        "text": "Paris is known for the Eiffel Tower, built in 1889, as one of the world's most recognizable structures. It attracts millions of visitors annually.",
+        "retrieval_score": 0.8102,
+        "rerank_score": 0.8102,
+        "was_cited": true,
+        "citation_markers": ["S2"]
+      }
+    ]
+  }
+}

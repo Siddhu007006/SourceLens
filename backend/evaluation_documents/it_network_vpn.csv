@@ -1,0 +1,11 @@
+Network Type,Authentication,Notes
+Wired Network,WPA2-Enterprise,Individual credentials
+Wireless Network,WPA2-Enterprise,Individual credentials
+Guest Wi-Fi,Limited internet only,For visitors
+VPN Access,Required for remote work,Client software required
+VPN Session Limit,2 per user,Auto-disconnect after 8 hours inactivity
+VPN Installation,Admin privileges required,Instructions on IT Support portal
+VPN Security Training,Required before credentials,Complete before receiving VPN
+Network Bandwidth,Allocated per department,Priority for business-critical apps
+Firewall Rules,Block unauthorized incoming,Specific rules can be requested
+Network Segmentation,By security zone,Guest devices on separate VLAN

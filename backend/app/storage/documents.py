@@ -86,6 +86,7 @@ class DocumentStore:
             "chunk_count": len(chunks),
             "size_bytes": size_bytes,
             "created_at": created_at,
+            "knowledge_domain": document.knowledge_domain,
         }
         for chunk in chunks:
             self._chunks[chunk.chunk_id] = chunk.model_dump()

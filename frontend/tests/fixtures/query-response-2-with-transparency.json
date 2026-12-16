@@ -1,0 +1,36 @@
+{
+  "conversation_id": "conv-002",
+  "clarification_required": false,
+  "confidence": "MODERATE",
+  "answer": "Azure provides compute services including [S2] Azure App Service for web applications and [S5] Azure Functions for serverless computing. These services integrate with [S2] the broader Azure ecosystem.",
+  "grounding_status": "supported",
+  "query_type": "factual",
+  "query_classification_confidence": 0.88,
+  "citations": [
+    {
+      "document_id": "doc-002",
+      "filename": "azure-services.pdf",
+      "page_number": 5,
+      "section": "Services",
+      "chunk_id": "chunk-002",
+      "excerpt": "Azure App Service is a fully managed platform for building, deploying, and scaling web apps."
+    },
+    {
+      "document_id": "doc-002",
+      "filename": "azure-services.pdf",
+      "page_number": 12,
+      "section": "Compute",
+      "chunk_id": "chunk-005",
+      "excerpt": "Azure Functions is a serverless compute service that lets you run event-triggered code without managing infrastructure."
+    }
+  ],
+  "retrieval_metadata": {
+    "candidate_count": 45,
+    "reranked_count": 12,
+    "selected_count": 3,
+    "rewrite_applied": false,
+    "rewritten_query": null,
+    "rewrite_reason": null,
+    "retry_count": 0
+  }
+}

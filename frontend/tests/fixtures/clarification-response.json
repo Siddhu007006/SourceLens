@@ -1,0 +1,16 @@
+{
+  "conversation_id": "conv-003",
+  "clarification_required": true,
+  "answer": "Which capital are you asking about?\\n\\n1. Paris, France\\n2. Washington D.C., USA\\n3. London, UK",
+  "grounding_status": "clarification_required",
+  "citations": [],
+  "retrieval_metadata": {
+    "candidate_count": 10,
+    "reranked_count": 0,
+    "selected_count": 0,
+    "rewrite_applied": false,
+    "rewritten_query": null,
+    "rewrite_reason": null,
+    "retry_count": 0
+  }
+}

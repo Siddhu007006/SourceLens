@@ -1,0 +1,34 @@
+{
+  "conversation_id": "conv-002",
+  "clarification_required": false,
+  "confidence": "MODERATE",
+  "answer": "Based on the documents, **Azure App Service** supports multiple programming languages [S2] and **Azure Functions** provides serverless compute [S5]. However, information about specific deployment options is limited [S2].",
+  "grounding_status": "partially_supported",
+  "citations": [
+    {
+      "document_id": "doc-002",
+      "filename": "sample-report.docx",
+      "page_number": 1,
+      "section": "Services",
+      "chunk_id": "chunk-002",
+      "excerpt": "Azure App Service supports multiple programming languages including .NET, Java, Node.js, Python, and PHP."
+    },
+    {
+      "document_id": "doc-002",
+      "filename": "sample-report.docx",
+      "page_number": 2,
+      "section": "Compute",
+      "chunk_id": "chunk-005",
+      "excerpt": "Azure Functions provides serverless compute capabilities with automatic scaling."
+    }
+  ],
+  "retrieval_metadata": {
+    "candidate_count": 30,
+    "reranked_count": 8,
+    "selected_count": 2,
+    "rewrite_applied": false,
+    "rewritten_query": null,
+    "rewrite_reason": null,
+    "retry_count": 0
+  }
+}

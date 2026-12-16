@@ -12,3 +12,5 @@ python-docx==1.2.0
 pytest==8.4.2
 httpx==0.28.1
 truststore==0.10.5
+fastembed==0.5.0
+onnxruntime==1.19.2

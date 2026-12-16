@@ -1,0 +1,17 @@
+Grade,Range,Notes
+A,90-100,Standard scale
+B,80-89,Standard scale
+C,70-79,Standard scale
+D,60-69,Standard scale
+F,Below 60,Standard scale
+Incomplete,Conditional,Requires extenuating circumstances and approval,Resolves to F in 6 weeks
+Plus/Minus,±0.3 points,At instructor discretion
+Good Standing,GPA ≥ 2.0,Required for continued enrollment
+Academic Probation,GPA < 2.0 for 1 semester,Must raise above 2.0 in 2 semesters
+Suspension,GPA < 2.0 for 2 consecutive semesters,Also for integrity violations
+Dean's List,GPA ≥ 3.5,12+ credit hours,Part-time: 6+ hours with 3.5+ GPA
+GPA Calculation,4.0 scale,A=4.0, B=3.0, C=2.0, D=1.0, F=0.0
+Cumulative GPA,All courses attempted,Appears on transcript
+Major GPA,Only major department courses,Appears on transcript
+Pass/Fail,Does not affect GPA,Counts toward credits,Max 6 credits allowed
+Repeating Courses,Both grades appear,Highest grade used in GPA,Third attempt requires advisor approval
