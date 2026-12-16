@@ -1,0 +1,101 @@
+import { test, expect } from '@playwright/test';
+import documents from './fixtures/documents.json';
+import response from './fixtures/query-response-with-transparency.json';
+import clarification from './fixtures/clarification-response.json';
+
+// Fixture-backed regression coverage; not a substitute for live API or SQLite tests.
+test('history restores the exact saved exchange and document associations', async ({page}) => {
+  const id='saved-conversation';
+  const record={conversation_id:id,title:'Paris research',created_at:'2026-12-11T09:00:00Z',updated_at:'2026-12-11T09:10:00Z',message_count:2,document_count:1,first_query_preview:'Capital of France'};
+  const detail={...record,turns:[{turn_index:0,question:'Capital of France',created_at:record.created_at,response:{...response,conversation_id:id,_request_document_scope:{document_ids:['doc-001']}}}]};
+  await page.setViewportSize({width:1440,height:900});
+  await page.route('**/api/v1/documents',r=>r.fulfill({json:documents}));
+  await page.route('**/api/v1/conversations?*',r=>r.fulfill({json:{conversations:[record]}}));
+  await page.route(`**/api/v1/conversations/${id}`,r=>r.fulfill({json:detail}));
+  await page.goto('/');
+  await page.getByRole('button',{name:'History',exact:true}).click();
+  await page.locator('.sl-history-open').filter({hasText:'Paris research'}).click();
+  await expect(page.locator('.turn')).toHaveCount(1);
+  await expect(page.locator('.turn')).toContainText('Capital of France');
+  await expect(page.locator('.sl-evidence')).toContainText('0.8523');
+  await page.getByRole('button',{name:'Documents',exact:true}).click();
+  await expect(page.getByRole('checkbox',{name:'Select test-document.pdf'})).toBeChecked();
+  await page.getByRole('button',{name:'Back to chat'}).click();
+  await page.getByRole('button',{name:'Close evidence panel'}).click();
+  await page.getByRole('button',{name:'Reopen evidence panel'}).click();
+  await expect(page.locator('.sl-evidence')).toContainText('0.8523');
+  await page.getByRole('button',{name:'Close evidence panel'}).click();
+  await page.locator('.citation-badge').nth(1).click();
+  await expect(page.locator('.chunk-selected')).toHaveAttribute('id','chunk-chunk-002');
+  await page.reload();
+  await page.getByRole('button',{name:'History',exact:true}).click();
+  await page.locator('.sl-history-open').filter({hasText:'Paris research'}).click();
+  await expect(page.locator('.turn')).toContainText('Capital of France');
+  await page.getByRole('button',{name:'History',exact:true}).click();
+  await page.getByRole('searchbox',{name:'Search history'}).fill('Eiffel Tower');
+  await expect(page.locator('.sl-history-open').filter({hasText:'Paris research'})).toBeVisible();
+  await page.getByRole('searchbox',{name:'Search history'}).clear();
+  await page.getByRole('button',{name:'Documents',exact:true}).click();
+  await page.locator('.sl-doc').first().getByRole('button',{name:'Related history'}).click();
+  await expect(page.locator('.sl-history-open').filter({hasText:'Paris research'})).toBeVisible();
+  await page.locator('.sl-history-open').filter({hasText:'Paris research'}).click();
+  await expect(page.locator('.turn')).toContainText('Selected scope · Retrieved · Context · Cited');
+  await page.getByRole('button',{name:'Dashboard',exact:true}).click();
+  await expect(page.getByRole('region',{name:'Dashboard'})).toContainText('Based on 1 saved conversations and 1 recorded exchanges');
+  await expect(page.getByRole('region',{name:'Dashboard'})).toContainText('Capital of France');
+  await page.getByRole('button',{name:'Chat',exact:true}).click();
+  await expect(page.locator('.turn')).toContainText('Capital of France');
+});
+
+test('clarification stays in the same conversation and the resolved answer opens evidence', async ({page})=>{
+  let conversationId='';let calls=0;
+  await page.setViewportSize({width:1440,height:900});
+  await page.route('**/api/v1/documents',r=>r.fulfill({json:documents}));
+  await page.route('**/api/v1/conversations?*',r=>r.fulfill({json:{conversations:[]}}));
+  await page.route('**/api/v1/query',r=>{const body=r.request().postDataJSON();if(calls===0){conversationId=body.conversation_id;calls++;return r.fulfill({json:{...clarification,conversation_id:conversationId}});}expect(body.conversation_id).toBe(conversationId);expect(body.include_transparency).toBe(true);expect(body.question).toBe('France');calls++;return r.fulfill({json:{...response,conversation_id:conversationId}});});
+  await page.goto('/');
+  await page.locator('#question').fill('What is the capital?');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await expect(page.locator('#question')).toHaveAttribute('placeholder','Provide clarification…');
+  await page.locator('#question').fill('France');
+  await page.getByRole('button',{name:'Refine query',exact:true}).click();
+  await expect(page.locator('.turn')).toHaveCount(2);
+  await expect(page.locator('.sl-evidence')).toBeVisible();
+  expect(calls).toBe(2);
+});
+
+
+test('inspect all three saved responses, preserve selection on reopen, and show only genuine confidence percentages', async ({page}) => {
+  const id='three-answers';
+  const record={conversation_id:id,title:'Three questions',created_at:'2026-12-12T09:00:00Z',updated_at:'2026-12-12T09:10:00Z',message_count:6,document_count:1,first_query_preview:'First question'};
+  // Distinct snapshots with deliberately reused chunk IDs: evidence must be turn-specific.
+  const detail={...record,turns:[0,1,2].map(i=>({turn_index:i,question:['First question','Second question','Third question'][i],created_at:record.created_at,response:{...response,conversation_id:id,query_classification_confidence:[0.91,0.82,0.73][i],...(i===1?{answer_confidence_score:0.67}:{}),_request_document_scope:{document_ids:['doc-001']},transparency:{...response.transparency,cited_chunks:response.transparency.cited_chunks.map(c=>({...c,document_name:`Evidence for question ${i+1}`,citation_markers:[...c.citation_markers,...c.citation_markers]}))}}}))};
+  await page.setViewportSize({width:1440,height:900});
+  await page.route('**/api/v1/documents',r=>r.fulfill({json:documents}));
+  await page.route('**/api/v1/conversations?*',r=>r.fulfill({json:{conversations:[record]}}));
+  await page.route(`**/api/v1/conversations/${id}`,r=>r.fulfill({json:detail}));
+  await page.goto('/');
+  await page.getByRole('button',{name:'History',exact:true}).click();
+  await page.locator('.sl-history-open').filter({hasText:'Three questions'}).click();
+  const evidence=page.locator('.sl-evidence');
+  const picker=evidence.getByLabel('Inspect response');
+  await expect(picker).toHaveValue('2');
+  await expect(evidence).toContainText('Evidence for question 3');
+  await picker.selectOption('0');
+  await expect(evidence).toContainText('Evidence for question 1');
+  await expect(evidence).not.toContainText('Evidence for question 3');
+  await expect(evidence).toContainText('91%');
+  await expect(evidence).toContainText('no numeric answer score was recorded');
+  await expect(evidence.locator('.sl-marker').first()).toHaveText('S1');
+  await evidence.getByRole('button',{name:'Next →'}).click();
+  await expect(picker).toHaveValue('1');
+  await expect(evidence).toContainText('Evidence for question 2');
+  await expect(evidence).toContainText('67%');
+  await evidence.getByRole('button',{name:'Close evidence panel'}).click();
+  await page.getByRole('button',{name:'Reopen evidence panel'}).click();
+  await expect(picker).toHaveValue('1');
+  await page.locator('.turn').first().locator('.citation-badge').first().click();
+  await expect(picker).toHaveValue('0');
+  await expect(evidence.locator('.chunk-selected')).toHaveAttribute('id','chunk-chunk-001');
+  await expect(evidence.getByRole('button',{name:'← Previous'})).toBeDisabled();
+});

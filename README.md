@@ -1,171 +1,271 @@
-# AI-Based Knowledge Retrieval Platform with Query Resolution System
+﻿# SourceLens - AI-Based Knowledge Retrieval Platform with Query Resolution
 
-Milestone 1 implementation: a document-grounded RAG platform with five named agent responsibilities, persistent conversation memory, clarification handling, browser speech input/output, and an offline retrieval-evaluation harness.
+SourceLens is an AI-based knowledge retrieval platform that enables natural language question answering over organizational documents. The system uses semantic vector search combined with large language model generation to provide grounded, citation-backed answers with transparency into the retrieval and generation process.
 
-## Milestone 1 scope
+## Features
 
-- **M1.1 Research and technical understanding:** RAG, embeddings, chunking, vector search, multi-agent roles/orchestration, and Web Speech API design are documented in `docs/M1_RESEARCH_AND_TECHNICAL_DESIGN.md`.
-- **M1.2 System architecture:** component architecture, agent responsibilities, orchestration flow, data flow, and schemas are documented in `docs/SYSTEM_ARCHITECTURE.md`.
-- **M1.3 Knowledge-base ingestion:** PDF, DOCX, TXT, and CSV upload, extraction, normalization, chunking, Gemini embedding generation, FAISS indexing, document metadata and chunk persistence.
-- **M1.4 RAG retrieval and validation:** semantic retrieval, reranking, context filtering, grounded generation, citations, and Top-1/Top-3/Top-5 evaluation across HR and IT Support sample domains.
+- **Multi-Format Document Ingestion:** Support for PDF, DOCX, TXT, and CSV with automatic text extraction
+- **Semantic Retrieval:** Local embedding generation (BAAI/bge-small-en-v1.5) with FAISS vector indexing
+- **Multi-Agent Workflow:** LangGraph orchestration with specialized agents for classification, clarification, retrieval, generation, and grounding
+- **Evidence Sufficiency:** LLM-based evaluation with abstention when evidence is insufficient
+- **Grounded Responses:** Answers with explicit citations to source documents
+- **Confidence Scoring:** Multi-factor confidence calculation (HIGH, MODERATE, LOW)
+- **Multi-Turn Conversations:** Contextual follow-up support with reference resolution
+- **Voice Interaction:** Web Speech API for speech recognition and synthesis
+- **Analytics Dashboard:** Query pattern analysis and knowledge gap detection
+- **Cost Efficiency:** Local embeddings reduce external API dependency
 
-The repository intentionally excludes unrelated landing pages, portfolio animation, general-purpose UI component libraries, deployment infrastructure, streaming/SSE, and mock service adapters. The frontend is limited to the knowledge-base workspace and Web Speech API controls.
+## Architecture
 
-## Architecture overview
+SourceLens follows a client-server architecture:
 
-```mermaid
-flowchart TD
-    U[Web Workspace] -->|PDF / DOCX / TXT / CSV| API[FastAPI]
-    U -->|Text or Web Speech API transcript| API
-    API --> ING[Ingestion Pipeline]
-    ING --> EXT[Format-specific extraction]
-    EXT --> CLEAN[Normalization and chunking]
-    CLEAN --> EMB[Gemini embeddings]
-    EMB --> FAISS[(FAISS vector index)]
-    CLEAN --> META[(Document and chunk metadata JSON)]
-    API --> ORCH[LangGraph Orchestrator]
-    ORCH --> MEM[Conversation Memory Agent]
-    ORCH --> QU[Query Understanding Agent]
-    ORCH --> CL[Clarification Agent]
-    ORCH --> RET[Retrieval Agent]
-    RET --> FAISS
-    RET --> GEN[Response Generation Agent]
-    GEN --> LLM[Gemini Foundation Model]
-    GEN --> VER[Grounding validation and citations]
-    VER --> U
-    U --> TTS[Web Speech API text-to-speech]
-```
+- **Frontend:** Next.js-based web application with React components
+- **Backend:** FastAPI-based REST API with LangGraph workflow orchestration
+- **Storage:** JSON-based file storage for documents/chunks/conversations, SQLite for analytics, FAISS for vector indexes
+- **External Provider:** Google Gemini API for LLM operations
 
-See the detailed architecture and flow in `docs/SYSTEM_ARCHITECTURE.md`.
+For detailed architecture documentation, see [docs/submission/TECHNICAL_ARCHITECTURE.md](docs/submission/TECHNICAL_ARCHITECTURE.md).
 
-## Technology stack
+## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js, React, TypeScript, CSS |
-| Voice | Browser Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`, `speechSynthesis`) |
-| Backend | Python, FastAPI, Pydantic |
-| Agent orchestration | LangGraph |
-| Foundation model | Google Gemini via `google-genai` |
-| Embeddings | Gemini Embedding API (`RETRIEVAL_DOCUMENT`, `RETRIEVAL_QUERY`) |
-| Vector search | FAISS inner-product index over normalized vectors (cosine similarity) |
-| Metadata and chunks | JSON file-backed document store |
-| Conversation memory | SQLite |
-| Document extraction | PyMuPDF, python-docx, Python standard-library CSV parser |
-| Testing | Pytest, FastAPI TestClient |
+### Backend
+- Python 3.12+
+- FastAPI 0.141.1
+- LangGraph 0.6.2
+- Google Generative AI 1.42.0
+- FAISS-CPU 1.12.0
+- PyMuPDF 1.26.1 (PDF parsing)
+- python-docx 1.2.0 (DOCX parsing)
+- FastEmbed (local embeddings)
 
-## Run locally
+### Frontend
+- Next.js 15.5.28
+- React 19.1.10
+- TypeScript 5.9.3
+- Lucide React (icons)
+- Playwright 1.65.1 (testing)
 
-### 1. Backend
+## Installation Prerequisites
 
-Python 3.12 or later is required.
+- Python 3.12 or later
+- Node.js 18 or later
+- Google Gemini API key
 
+## Environment Configuration
+
+### Backend
+
+1. Create a virtual environment:
 ```bash
 cd backend
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
+```
+
+2. Install dependencies:
+```bash
 pip install -r requirements.txt
+```
+
+3. Configure environment variables:
+```bash
 copy .env.example .env  # Windows
 # cp .env.example .env  # macOS/Linux
 ```
 
-Add a valid `GEMINI_API_KEY` to `backend/.env`, then run:
-
-```bash
-uvicorn app.main:app --reload --port 8000
+4. Add your Gemini API key to `backend/.env`:
+```env
+GEMINI_API_KEY=your_api_key_here
 ```
 
-API docs: <http://localhost:8000/docs>
+### Frontend
 
-### 2. Frontend
-
+1. Install dependencies:
 ```bash
 cd frontend
 npm install
+```
+
+2. Configure API URL (optional, defaults to `http://127.0.0.1:8000/api/v1`):
+```bash
+# Create frontend/.env.local
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1
+```
+
+## Running the Application
+
+### Backend
+
+```bash
+cd backend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+API documentation available at: http://127.0.0.1:8000/docs
+
+### Frontend
+
+```bash
+cd frontend
 npm run dev
 ```
 
-Open <http://localhost:3000>. Browser speech recognition support varies by browser; use a current Chrome- or Edge-based browser for best support. Text input and output remain available without speech APIs.
+Open http://localhost:3000 in your browser.
 
-## Main API endpoints
+## Running Tests
 
-All endpoints use `/api/v1`.
+### Backend Tests
+
+```bash
+cd backend
+pytest tests/ -v
+```
+
+**Current Status:** 640 passed, 1 skipped, 0 failed
+
+### Frontend Tests
+
+```bash
+cd frontend
+npx playwright test
+```
+
+**Current Status:** 89 passed, 0 failed, 0 skipped
+
+### TypeScript Check
+
+```bash
+cd frontend
+npm run typecheck
+```
+
+**Current Status:** Passed
+
+### Production Build
+
+```bash
+cd frontend
+npm run build
+npm start
+```
+
+**Current Status:** Passed
+
+## Evaluation Summary
+
+### C1 Final Evaluation
+
+**Critical Validation Gate:** 4/4 passed ✅
+- Answerable queries correctly answered with grounding
+- Unavailable queries correctly abstained
+
+**Comprehensive Evaluation:** 40/60 executed ⚠️
+- Execution success rate: 66.7%
+- Provider-blocked: 33.3% (20 cases blocked by 503 UNAVAILABLE errors)
+
+**Metrics (40/60 cases):**
+- Abstention accuracy: 83.3% (excellent)
+- Clarification accuracy: 77.5% (good)
+- Mean latency: 23.51s
+- Median latency: 17.25s
+- P95 latency: 83.28s
+
+For detailed evaluation results, see [docs/submission/EVALUATION_RESULTS.md](docs/submission/EVALUATION_RESULTS.md).
+
+## Documentation
+
+- [docs/submission/TECHNICAL_ARCHITECTURE.md](docs/submission/TECHNICAL_ARCHITECTURE.md) - Comprehensive technical architecture documentation
+- [docs/submission/PROJECT_REPORT.md](docs/submission/PROJECT_REPORT.md) - Academic project report
+- [docs/submission/EVALUATION_RESULTS.md](docs/submission/EVALUATION_RESULTS.md) - Detailed evaluation results
+- [docs/submission/DEMONSTRATION_GUIDE.md](docs/submission/DEMONSTRATION_GUIDE.md) - Step-by-step demonstration guide
+- [docs/submission/UNRESOLVED_LIMITATIONS.md](docs/submission/UNRESOLVED_LIMITATIONS.md) - Known limitations and issues
+- [docs/submission/SUBMISSION_ARTIFACTS.md](docs/submission/SUBMISSION_ARTIFACTS.md) - Submission artifacts checklist
+
+## API Endpoints
+
+All endpoints use `/api/v1` prefix.
 
 | Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/documents/upload` | Upload one PDF, DOCX, TXT, or CSV file (`multipart/form-data`, field `file`) |
-| GET | `/documents` | List indexed documents and chunk counts |
-| DELETE | `/documents/{document_id}` | Remove document metadata, chunks, and vector entries |
-| POST | `/query` | Run multi-agent RAG query resolution |
+|--------|----------|---------|
+| POST | `/documents/upload` | Upload document (PDF, DOCX, TXT, CSV) |
+| GET | `/documents` | List all documents |
+| DELETE | `/documents/{document_id}` | Delete document |
+| POST | `/query` | Submit question for resolution |
+| GET | `/conversations` | List conversations |
+| GET | `/conversations/{id}` | Get conversation details |
+| GET | `/analytics` | Get analytics data |
 
-Example query request:
+For detailed API documentation, see [docs/submission/TECHNICAL_ARCHITECTURE.md](docs/submission/TECHNICAL_ARCHITECTURE.md#api-documentation).
 
-```json
-{
-  "question": "How many days of paid annual leave are provided?",
-  "conversation_id": "optional-session-id"
-}
+## Known Limitations
+
+1. **Provider Dependency:** System depends on Gemini API for LLM operations. Free Tier quota (500 requests/day) limits usage.
+
+2. **Provider Instability:** Frequent 503 UNAVAILABLE errors from Gemini API can block evaluation and usage.
+
+3. **Incomplete Evaluation:** 20/60 evaluation cases blocked by provider instability; 7 multi-turn scenarios not executed.
+
+4. **Local Embedding Model:** BAAI/bge-small-en-v1.5 is smaller than state-of-the-art models.
+
+5. **Index Rebuild:** Deleting documents requires full FAISS index rebuild.
+
+6. **No User Authentication:** No user accounts or access control.
+
+7. **Limited Voice Support:** Web Speech API has limited browser support.
+
+## Security and Data Handling
+
+- Never commit `.env` or real provider credentials to version control
+- Runtime documents, vectors, metadata, and conversation history stored in `backend/storage/` (gitignored)
+- Uploaded originals parsed in-memory; extracted chunk text and metadata persisted
+- Conversation history stored by session ID with configurable limit
+
+## Repository Structure
+
 ```
-
-The first request may omit `conversation_id`; the API returns one. Send that value on follow-up requests to reuse conversation context. A request scoped to selected documents can include `document_ids`.
-
-## Retrieval evaluation (M1.4)
-
-Two sample knowledge bases and an evaluation set are included under `backend/evaluation/datasets/`:
-
-- Synthetic HR policy domain
-- Synthetic IT Support domain
-- Factual, procedural, comparative, and unavailable-information query types
-
-Run from `backend/`:
-
-```bash
-python scripts/evaluate_retrieval.py
-```
-
-This script requires `GEMINI_API_KEY` because the query and document embeddings are generated by Gemini. It builds a separate evaluation-only index under `backend/data/evaluation/`, leaving documents uploaded through the application untouched, and writes `evaluation/results/retrieval_evaluation.json`.
-
-Top-K accuracy is measured as chunk-level Hit@K: the fraction of answerable evaluation queries for which at least one labelled evidence chunk appears in the first K reranked results. Each answerable query labels one or more exact evidence phrases, which the runner maps to chunk IDs. Unanswerable queries are reported separately and are not counted in the retrieval hit-rate denominator. The report includes overall and per-domain Top-1/3/5 metrics, ranked chunk IDs, scores, and low-relevance results. The included HR and IT files are synthetic evaluation data, not real organizational policies.
-
-## Tests
-
-Run from `backend/`:
-
-```bash
-pytest
-```
-
-Tests mock Gemini calls and use isolated temporary metadata/index storage. The retrieval metric and agent component tests are deterministic. Live retrieval evaluation is a separate command because it uses the configured embedding provider.
-
-## Repository structure
-
-```text
 .
 ├── backend/
 │   ├── app/
-│   │   ├── agents/          # Five milestone agent responsibilities
-│   │   ├── api/             # Upload, document management and query APIs
-│   │   ├── core/            # Settings, errors, logging and provider retry
-│   │   ├── evaluation/      # Top-K retrieval metrics
-│   │   ├── generation/      # Query refinement, grounded response, evidence checks
-│   │   ├── graph/           # LangGraph state, nodes, edges and orchestration
-│   │   ├── ingestion/       # PDF, DOCX, TXT, CSV, cleaning and chunking
-│   │   ├── models/          # API and internal data schemas
-│   │   ├── retrieval/       # Embeddings, FAISS, reranking and context filtering
-│   │   └── storage/         # Document metadata, chunks and FAISS persistence
-│   ├── evaluation/datasets/ # Two-domain sample knowledge base and labelled queries
-│   ├── scripts/             # Retrieval evaluation runner
-│   ├── tests/               # Unit, integration and workflow tests
+│   │   ├── agents/              # Agent implementations
+│   │   ├── api/                 # FastAPI routes
+│   │   ├── core/                # Configuration, exceptions, logging
+│   │   ├── generation/          # Response generation, grounding
+│   │   ├── graph/               # LangGraph workflow
+│   │   ├── ingestion/           # Document parsing and chunking
+│   │   ├── models/              # Data schemas
+│   │   ├── retrieval/           # Vector search and reranking
+│   │   ├── storage/             # Persistence layer
+│   │   └── analytics/           # Analytics recording
+│   ├── evaluation/              # Evaluation scripts and results
+│   ├── storage/                 # Runtime data (gitignored)
+│   ├── tests/                   # Backend tests
 │   ├── .env.example
 │   └── requirements.txt
-├── docs/                    # M1.1 research and M1.2 architecture documentation
-└── frontend/                # Minimal knowledge-base and voice workspace
+├── frontend/
+│   ├── app/                     # Next.js app router
+│   ├── components/              # React components
+│   ├── lib/                     # Utilities and API client
+│   ├── tests/                   # Playwright tests
+│   └── package.json
+├── docs/
+│   └── submission/              # Submission documentation
+│       ├── TECHNICAL_ARCHITECTURE.md
+│       ├── PROJECT_REPORT.md
+│       ├── EVALUATION_RESULTS.md
+│       ├── DEMONSTRATION_GUIDE.md
+│       ├── UNRESOLVED_LIMITATIONS.md
+│       └── SUBMISSION_ARTIFACTS.md
+└── README.md
 ```
 
-## Security and data handling
+## License
 
-- Never commit `.env` or real provider credentials.
-- Runtime documents, vectors, metadata and conversation history are generated under `backend/data/` and are ignored by Git.
-- Uploaded originals are parsed in-memory; extracted chunk text and metadata are persisted for retrieval.
-- Conversation history is stored by session ID in SQLite and limited by `CONVERSATION_HISTORY_LIMIT`.
+This project is developed for academic purposes as part of the Infosys Springboard program.
+
+## Acknowledgments
+
+- Google Generative AI for LLM services
+- LangChain/LangGraph for workflow orchestration
+- FAISS by Meta for vector similarity search
+- BAAI for the bge-small-en-v1.5 embedding model

@@ -35,6 +35,7 @@ def main() -> int:
     shutil.rmtree(evaluation_runtime, ignore_errors=True)
     settings.storage_dir = str(evaluation_runtime / "storage")
     settings.index_dir = str(evaluation_runtime / "index")
+    settings.local_index_dir = str(evaluation_runtime / "index")  # Fix: Use evaluation index for local embeddings
 
     document_store = DocumentStore()
     vector_store = VectorStore(document_store=document_store)

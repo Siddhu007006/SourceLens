@@ -21,6 +21,33 @@ import traceback
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Application starting", extra={"stage": "startup"})
+
+    # Log effective configuration (sanitized - no secrets)
+    logger.info(
+        "Configuration loaded",
+        extra={
+            "embedding_model": settings.gemini_embedding_model,
+            "embedding_rpm_limit": settings.embedding_rpm_limit,
+            "embedding_tpm_limit": settings.embedding_tpm_limit,
+            "embedding_rpd_limit": settings.embedding_rpd_limit,
+            "embedding_batch_size": settings.embedding_batch_size,
+            "config_source": "env_file" if settings.model_config.get("env_file") else "defaults",
+        }
+    )
+
+    # Warm up local embedding model if enabled
+    if settings.use_local_embeddings:
+        logger.info("Warming up local embedding model...")
+        try:
+            from app.retrieval import local_embeddings
+            import time
+            start = time.perf_counter()
+            _ = local_embeddings.embed_query("warmup")
+            warmup_time = time.perf_counter() - start
+            logger.info(f"Embedding model ready ({warmup_time:.2f}s)")
+        except Exception as e:
+            logger.warning(f"Model warmup failed: {e}")
+
     yield
     logger.info("Application shutting down", extra={"stage": "shutdown"})
 

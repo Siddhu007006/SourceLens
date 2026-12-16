@@ -1,4 +1,4 @@
-"""Typed graph state for the LangGraph workflow.
+﻿"""Typed graph state for the LangGraph workflow.
 
 Uses ``TypedDict`` with ``Annotated`` reducers for list fields that
 accumulate across nodes.
@@ -9,11 +9,16 @@ from typing import Annotated, List, Optional
 
 from typing_extensions import TypedDict
 
+from app.storage.clarification_state import ClarificationState
+from app.agents.clarification import ClarificationDecision
+
+from app.models.query_understanding import QueryClassification
 from app.models.workflow import (
     ContextPackage,
     GroundingResult,
     RerankedChunk,
     RetrievedCandidate,
+    SufficiencyResult,
     WorkflowEvent,
 )
 
@@ -23,6 +28,7 @@ class GraphState(TypedDict, total=False):
 
     Fields:
       original_question: the user's original question (never modified).
+      query_classification: structured classification of the query (factual, procedural, comparative, ambiguous).
       rewritten_question: the query used for retrieval (may equal original).
       rewrite_reason: why the query was (or was not) rewritten.
       rewrite_applied: whether rewriting changed the query.
@@ -45,6 +51,7 @@ class GraphState(TypedDict, total=False):
     conversation_history: list[dict]
     clarification_required: bool
     clarification_question: Optional[str]
+    query_classification: Optional[QueryClassification]
     rewritten_question: str
     rewrite_reason: str
     rewrite_applied: bool
@@ -54,9 +61,19 @@ class GraphState(TypedDict, total=False):
     context: Optional[ContextPackage]
     answer: str
     citations: list
+    confidence: str = "MODERATE"
     grounding_status: str
     grounding_result: Optional[GroundingResult]
+    sufficiency_result: Optional[SufficiencyResult]
     retry_count: int
     events: Annotated[List[WorkflowEvent], operator.add]
     error: Optional[str]
     request_id: str
+
+    # M3.1 Clarification State Fields
+    pending_clarification_state: Optional["ClarificationState"] = None
+    multi_part_analysis: Optional[dict] = None
+    clarification_decision: Optional["ClarificationDecision"] = None
+    refined_query: Optional[str] = None
+    clarification_cancelled: bool
+    original_document_scope: Optional[list[str]] = None

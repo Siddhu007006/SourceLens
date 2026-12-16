@@ -32,6 +32,7 @@ class DocumentModel(BaseModel):
     source_text: str
     metadata: dict = Field(default_factory=dict)
     sections: List[dict] = Field(default_factory=list)
+    knowledge_domain: Optional[str] = Field(None, description="Knowledge domain for analytics (HR, IT Support, Academic, etc.)")
 
 
 class RetrievedCandidate(BaseModel):
@@ -65,6 +66,15 @@ class GroundingResult(BaseModel):
     reasons: List[str] = Field(default_factory=list)
     supported_claims: List[str] = Field(default_factory=list)
     unsupported_claims: List[str] = Field(default_factory=list)
+
+
+class SufficiencyResult(BaseModel):
+    """The output of the evidence sufficiency evaluator."""
+
+    sufficiency: str = Field(..., description="sufficient | partial | insufficient")
+    supported_requirements: List[str] = Field(default_factory=list)
+    unsupported_requirements: List[str] = Field(default_factory=list)
+    reasoning: str = ""
 
 
 class WorkflowEvent(BaseModel):

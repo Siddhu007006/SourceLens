@@ -1,4 +1,4 @@
-"""High-level vector store facade combining embeddings + FAISS index + document store."""
+﻿"""High-level vector store facade combining embeddings + FAISS index + document store."""
 
 from typing import List, Optional
 
@@ -6,7 +6,7 @@ import numpy as np
 
 from app.core.config import settings
 from app.models.workflow import ChunkModel
-from app.retrieval.embeddings import embed_documents, embed_query
+from app.retrieval.embedding_router import embed_documents, embed_query
 from app.storage.documents import DocumentStore
 from app.storage.indexes import VectorIndex
 
@@ -20,7 +20,16 @@ class VectorStore:
         vector_index: Optional[VectorIndex] = None,
     ) -> None:
         self.documents = document_store or DocumentStore()
-        self.index = vector_index or VectorIndex()
+
+        # If vector_index not provided, create with appropriate directory
+        if vector_index is None:
+            if settings.use_local_embeddings:
+                index_dir = settings.local_index_path()
+            else:
+                index_dir = settings.index_path()
+            vector_index = VectorIndex(base_dir=index_dir)
+
+        self.index = vector_index
         self._dim = self.index.dimension
 
     def add_chunks(self, chunks: List[ChunkModel]) -> None:
@@ -44,9 +53,15 @@ class VectorStore:
     ) -> List[tuple[ChunkModel, float]]:
         query_vec = embed_query(query)
         raw = self.index.search(query_vec, k=k, document_ids=document_ids)
+
+        # B4 Optimization: Batch load chunk metadata instead of individual lookups
+        # This reduces N database operations to 1 batch operation
+        chunk_ids = [chunk_id for chunk_id, _ in raw]
+        chunk_map = {c.chunk_id: c for c in self.documents.get_chunks_by_ids(chunk_ids)}
+
         results: List[tuple[ChunkModel, float]] = []
         for chunk_id, score in raw:
-            chunk = self.documents.get_chunk(chunk_id)
+            chunk = chunk_map.get(chunk_id)
             if chunk is not None:
                 results.append((chunk, score))
         return results

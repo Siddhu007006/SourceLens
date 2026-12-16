@@ -1,4 +1,4 @@
-"""Application settings loaded from environment variables."""
+﻿"""Application settings loaded from environment variables."""
 
 from pathlib import Path
 from typing import List
@@ -16,11 +16,17 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embedding_model: str = "gemini-embedding-001"
 
+    # Local embeddings (FastEmbed)
+    use_local_embeddings: bool = False
+    use_gpu_embeddings: bool = True  # Use GPU acceleration if available
+    local_index_dir: str = "data/index/local"
+    embedding_batch_size_local: int = 32  # Optimal: batch_size=32 (from GPU benchmarks)
+
     # Conservative application-level embedding budgets.
-    embedding_rpm_limit: int = 80
-    embedding_tpm_limit: int = 24000
-    embedding_rpd_limit: int = 800
-    embedding_batch_size: int = 80
+    embedding_rpm_limit: int = 900
+    embedding_tpm_limit: int = 600000
+    embedding_rpd_limit: int = 50000
+    embedding_batch_size: int = 100
     embedding_chars_per_token: float = 3.5
 
     cors_origins: str = "*"
@@ -37,6 +43,24 @@ class Settings(BaseSettings):
 
     grounding_max_retries: int = 2
     query_rewrite_enabled: bool = True
+
+    # Confidence calculation thresholds (Decision Tree parameters)
+    # Factual queries: single strong chunk sufficient for HIGH confidence
+    confidence_factual_strong_threshold: float = 0.8
+    confidence_factual_moderate_threshold: float = 0.6
+    confidence_factual_min_chunks: int = 1
+
+    # Procedural queries: multiple chunks needed for step coverage
+    confidence_procedural_min_chunks: int = 2
+    confidence_procedural_strong_threshold: float = 0.7
+    confidence_procedural_moderate_threshold: float = 0.5
+
+    # Comparative queries: need evidence for both items
+    confidence_comparative_min_chunks_per_item: int = 1
+
+    # FAISS score categorization (not probabilities, but similarity measures)
+    confidence_faiss_strong_threshold: float = 0.6
+    confidence_faiss_moderate_threshold: float = 0.4
 
     log_level: str = "INFO"
 
@@ -67,6 +91,9 @@ class Settings(BaseSettings):
 
     def index_path(self) -> Path:
         return Path(self.index_dir)
+
+    def local_index_path(self) -> Path:
+        return Path(self.local_index_dir)
 
 
 settings = Settings()

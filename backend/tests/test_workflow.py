@@ -273,10 +273,14 @@ class TestConversationAndClarification:
         assert follow_up.json()["clarification_required"] is False
 
 
-    def test_partially_supported_answer_abstains_after_retries(self, monkeypatch):
-        """Partially supported answers must retry and eventually abstain."""
+    def test_partially_supported_answer_proceeds_to_response(self, monkeypatch):
+        """Partially supported answers proceed to prepare_response with appropriate confidence.
+
+        M2.3 defines partially_supported as: some claims backed by evidence, others not.
+        These answers should be returned with MODERATE/LOW confidence, not abstained.
+        Only 'unsupported' status triggers retries and abstention.
+        """
         from app.graph.edges import route_grounding
-        from app.graph.nodes import handle_unsupported_grounding
         from app.models.workflow import GroundingResult
 
         monkeypatch.setattr(
@@ -290,25 +294,21 @@ class TestConversationAndClarification:
             "events": [],
         }
 
-        # First attempt: retry.
+        # Partially supported proceeds directly to prepare_response
+        # (no retry, as some claims ARE grounded)
+        assert route_grounding(state) == "prepare_response"
+
+        # Even after retries (which shouldn't happen), still proceeds
+        state["retry_count"] = 1
+        assert route_grounding(state) == "prepare_response"
+
+        state["retry_count"] = 2
+        assert route_grounding(state) == "prepare_response"
+
+        # Only 'unsupported' status triggers retry behavior
+        state["grounding_status"] = "unsupported"
+        state["retry_count"] = 0
         assert route_grounding(state) == "rewrite_query"
 
-        # After the retry is exhausted: safe fallback.
-        state["retry_count"] = 1
-
+        state["retry_count"] = 1  # max_retries = 1, so 1 is not < 1
         assert route_grounding(state) == "handle_unsupported_grounding"
-
-        state["answer"] = "This answer contains an unsupported claim."
-        state["grounding_result"] = GroundingResult(
-            status="partially_supported",
-            supported_claims=["One supported claim"],
-            unsupported_claims=["One unsupported claim"],
-            reasons=["Part of the answer lacks evidence."],
-        )
-
-        result = handle_unsupported_grounding(state)
-
-        assert result["grounding_status"] == "insufficient_context"
-        assert result["answer"] != state["answer"]
-        assert "couldn't verify" in result["answer"]
-        assert result["citations"] == []

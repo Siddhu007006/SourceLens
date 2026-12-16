@@ -1,0 +1,8 @@
+Policy Type,Entitlement,Accrual,Carryover,Notice Requirement,Documentation
+Sick Leave,10 days per year,Accumulates to 30 days max,No,Notify supervisor 1 hour before shift,Medical certificate if >3 days
+Annual Leave,20 days per year,1.67 days per month,No,2 weeks for ≤5 days / 4 weeks for >5 days,None
+Maternity Leave,12 weeks,N/A,N/A,Start 4 weeks before due date,Medical certificate required
+Paternity Leave,2 weeks,N/A,N/A,Upon birth,None
+Parental Leave,4 weeks unpaid,N/A,N/A,Within first year of child's life,None
+Emergency Leave,3 days per year,N/A,No,For genuine family emergencies,Documentation at manager's discretion
+Leave Without Pay,Max 4 weeks per year,N/A,N/A,2 weeks advance approval,None

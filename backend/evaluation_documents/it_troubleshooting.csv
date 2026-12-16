@@ -1,0 +1,9 @@
+Issue Type,Basic Troubleshooting,Escalation Required
+Printer Issues,Clear jam, restart printer, check toner,Submit ticket with model and error
+Email Issues,Verify connection, check password, check spam, restart client,Remove/re-add on mobile
+Software Installation,Use company software portal,Requires admin privileges,Submit request with justification
+Hardware Issues,Restart device, check cables, update drivers, run diagnostics,Submit ticket for repairs
+Mobile Device (Company),Full IT Support,Managed through MDM,Report lost/stolen immediately
+Mobile Device (Personal),Limited support for email/VPN,MDM required for email,MDM requires security agent
+Audio/Video Conferencing,Test mic/speakers, check camera, check bandwidth,Close other apps,Use wired connection
+File Access Issues,Verify permissions, check mappings, verify path,Check with file owner,Security quarantine contact

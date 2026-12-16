@@ -1,0 +1,29 @@
+# IT Network and VPN Access
+
+## Network Access
+
+All employees receive wired and wireless network access upon account creation. The corporate network uses WPA2-Enterprise authentication with individual credentials. Guest Wi-Fi is available for visitors with limited internet access only. Network access is automatically provisioned based on department and location.
+
+## VPN Access
+
+VPN access is available for remote work and business travel. VPN client software must be installed on company-issued devices. Personal devices may be used with IT approval and security agent installation. VPN sessions automatically disconnect after 8 hours of inactivity. Concurrent VPN sessions are limited to 2 per user.
+
+## VPN Installation
+
+VPN client installation requires administrator privileges. Installation instructions are available on the IT Support portal. IT Support can provide remote assistance for VPN installation. Users must complete VPN security training before receiving VPN credentials.
+
+## Network Performance
+
+Network bandwidth is allocated per department with priority for business-critical applications. Streaming media and large file transfers may be throttled during peak hours. Network performance issues should be reported to IT Support with details of the affected applications and times.
+
+## Firewall Rules
+
+Corporate firewalls block unauthorized incoming connections. Outbound traffic is filtered for security categories. Specific firewall rules can be requested for business purposes with manager approval. Firewall rule requests must include justification, destination, and protocol information.
+
+## Network Segmentation
+
+The corporate network is segmented by security zone. Guest devices are isolated on a separate VLAN. Development and production environments are on separate network segments. Cross-zone access requires explicit firewall rules and approval.
+
+## Troubleshooting Network Issues
+
+Basic network troubleshooting includes: checking cable connections, restarting the device, verifying Wi-Fi signal strength, and checking for service outages. Persistent issues should be reported to IT Support with the device name, location, and error messages. IT Support can run remote diagnostics for network issues.

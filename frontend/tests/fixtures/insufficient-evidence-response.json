@@ -1,0 +1,20 @@
+{
+  "conversation_id": "conv-003",
+  "clarification_required": false,
+  "confidence": "LOW",
+  "answer": "I cannot find sufficient information about this topic in the available documents.",
+  "grounding_status": "insufficient_context",
+  "query_type": "factual",
+  "query_classification_confidence": 0.75,
+  "citations": [],
+  "retrieval_metadata": {
+    "candidate_count": 10,
+    "reranked_count": 5,
+    "selected_count": 0,
+    "rewrite_applied": false,
+    "rewritten_query": null,
+    "rewrite_reason": null,
+    "retry_count": 0
+  },
+  "transparency": null
+}
